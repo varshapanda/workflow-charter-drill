@@ -1,26 +1,50 @@
-# Workflow Charter: Branching & Release Strategy
+# Branching Strategy
 
-This document defines the governance for the `workflow-charter-drill` repository.
+## Branch Naming Convention
 
-## 1. Branching Model: GitHub Flow
-- **main**: The only stable branch. Always deployable. Direct pushes are strictly forbidden.
-- **feature/**: For new features or non-critical improvements.
-- **bugfix/**: For resolving identified bugs.
-- **hotfix/**: For critical production issues (branched from `main` and merged back immediately).
+The team will use the following branch prefixes:
 
-## 2. Commit Standards
-We follow **Conventional Commits**:
-- `feat:` for new features
-- `fix:` for bug fixes
-- `chore:` for maintenance
-- `docs:` for documentation changes
+| Prefix   | Purpose                   | Example                         |
+| -------- | ------------------------- | ------------------------------- |
+| feature/ | New functionality         | feature/user-authentication     |
+| bugfix/  | Non-critical bug fixes    | bugfix/cart-total-calculation   |
+| hotfix/  | Critical production fixes | hotfix/payment-processing-error |
+| release/ | Release preparation       | release/v1.1.0                  |
+| chore/   | Maintenance tasks         | chore/update-dependencies       |
 
-## 3. Pull Request Requirements
-- Must use the PR template.
-- Requires successful CI/CD pipeline execution.
-- Requires at least 1 approval from a member of the `@CODEOWNERS`.
-- No merge conflicts allowed.
+## Protected Branches
 
-## 4. Release Process
-- Every merge to `main` must be tagged with a semantic version (e.g., `v1.0.0`).
-- Releases are automatically generated via GitHub Actions upon tagging.
+### main
+
+Protection Rules:
+
+* Pull request required before merge
+* Minimum 2 approvals required
+* Status checks must pass
+* Branch must be up to date before merge
+* Direct pushes disabled
+
+Reason:
+These rules ensure all production code is reviewed and validated before deployment.
+
+## Branch Lifecycle
+
+1. Create a branch from main.
+2. Make changes using small, meaningful commits.
+3. Open a pull request.
+4. Complete code review.
+5. Pass all validation gates.
+6. Merge into main.
+7. Delete the branch after merge.
+
+Maximum feature branch age: 14 days.
+
+## Sync Policy
+
+Developers must sync their branches with main at least every two days.
+
+Command:
+
+git pull origin main
+
+This reduces merge conflicts and keeps branches current with production changes.
