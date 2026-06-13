@@ -1,11 +1,8 @@
 # Application source code requires review from backend maintainers
-
-/src/ @backend-team
+/src/ @varshapanda
 
 # Documentation changes require review from documentation maintainers
-
-/docs/ @documentation-team
+/docs/ @varshapanda
 
 # Repository configuration and workflows require platform review
-
-/.github/ @platform-team
+/.github/ @varshapanda
